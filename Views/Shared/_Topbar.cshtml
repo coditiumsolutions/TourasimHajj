@@ -20,6 +20,14 @@
     </div>
 
     <div class="topbar-right">
+        <div class="d-none d-md-flex align-items-center gap-2 me-2">
+            <a class="btn btn-sm btn-outline-light" asp-controller="FlightReservations" asp-action="Index" title="Flight Reservations">
+                <i class="fa-solid fa-plane"></i> Flights
+            </a>
+            <a class="btn btn-sm btn-outline-light" asp-controller="HotelReservations" asp-action="Index" title="Hotel Reservations">
+                <i class="fa-solid fa-hotel"></i> Hotels
+            </a>
+        </div>
         <form class="topbar-search d-none d-lg-flex" method="get" asp-controller="Customers" asp-action="Index">
             <div class="input-group input-group-sm">
                 <input type="search" name="q" class="form-control" placeholder="Search customers..." aria-label="Search customers" />

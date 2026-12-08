@@ -964,6 +964,24 @@ a:hover { color: var(--navy); }
   max-width: 42rem;
 }
 
+.hotels-packages-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1rem;
+  max-width: none;
+}
+
+.hotels-packages-heading .packages-hero-title,
+.hotels-packages-heading .packages-hero-subtitle {
+  margin: 0;
+}
+
+.hotels-packages-heading .packages-hero-subtitle {
+  max-width: none;
+  flex: 1 1 16rem;
+}
+
 .hotels-packages-on-hero {
   width: 100%;
   position: relative;

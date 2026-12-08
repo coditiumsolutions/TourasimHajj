@@ -117,6 +117,21 @@ public class HotelPackagesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetActive(int id, bool isActive, bool includeInactive = false, CancellationToken cancellationToken = default)
+    {
+        var entity = await _db.HotelPackages.FindAsync([id], cancellationToken);
+        if (entity is null) return NotFound();
+
+        entity.IsActive = isActive;
+        await _db.SaveChangesAsync(cancellationToken);
+        TempData["Success"] = isActive
+            ? "Hotel package enabled."
+            : "Hotel package disabled.";
+
+        return RedirectToAction(nameof(Index), new { includeInactive });
+    }
+
     private async Task ApplyCoverImageAsync(HotelPackageInputModel model, IFormFile? coverImage, CancellationToken cancellationToken)
     {
         try
